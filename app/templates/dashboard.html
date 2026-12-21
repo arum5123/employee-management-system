@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | EMS{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total Employees</h6>
+                <h2 class="fw-bold text-primary">100</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Departments</h6>
+                <h2 class="fw-bold text-success">8</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Present Today</h6>
+                <h2 class="fw-bold text-info">85</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Pending Leaves</h6>
+                <h2 class="fw-bold text-warning">5</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow-sm border-0 mt-4">
+    <div class="card-body">
+        <h5 class="fw-bold">Welcome to Employee Management System</h5>
+        <p class="text-muted">
+            Manage employees, departments, attendance and leave requests
+            from one place.
+        </p>
+    </div>
+</div>
+
+{% endblock %}
