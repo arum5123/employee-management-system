@@ -25,7 +25,8 @@
                         <th>Email</th>
                         <th>Job Title</th>
                         <th>Status</th>
-                    </tr>
+                        <th>Actions</th>
+                </tr>
                 </thead>
 
                 <tbody>
@@ -43,10 +44,19 @@
                                 {{ employee.status }}
                             </span>
                         </td>
+
+
+                        <td>
+                             <a href="{{ url_for('employees.edit_employee',
+                                employee_id=employee.id) }}"
+                                class="btn btn-sm btn-outline-primary">
+                                Edit
+                             </a>
+                        </td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="5" class="text-center text-muted">
+                        <td colspan="6" class="text-center text-muted">
                             No employees found.
                         </td>
                     </tr>
