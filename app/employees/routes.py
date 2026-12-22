@@ -125,3 +125,21 @@ def edit_employee(employee_id):
         form=form,
         employee=employee
     )
+@employees_bp.route("/delete/<int:employee_id>", methods=["POST"])
+def delete_employee(employee_id):
+
+    employee = db.get_or_404(Employee, employee_id)
+
+    employee_code = employee.employee_code
+
+    db.session.delete(employee)
+    db.session.commit()
+
+    flash(
+        f"Employee {employee_code} deleted successfully!",
+        "success"
+    )
+
+    return redirect(
+        url_for("employees.list_employees")
+    )
