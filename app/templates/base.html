@@ -26,7 +26,11 @@
 
             <ul class="nav flex-column">
                 <li class="nav-item"><a class="nav-link" href="/">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Employees</a></li>
+                <li class="nav-item">
+    <a class="nav-link" href="{{ url_for('employees.list_employees') }}">
+        Employees
+    </a>
+</li>
                 <li class="nav-item"><a class="nav-link" href="#">Departments</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Attendance</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Leave Management</a></li>
@@ -35,8 +39,20 @@
         </aside>
 
         <main class="col-md-10 p-4">
-            {% block content %}{% endblock %}
-        </main>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
 
     </div>
 </div>
