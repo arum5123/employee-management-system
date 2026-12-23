@@ -2,8 +2,10 @@ from flask import (
     render_template,
     redirect,
     url_for,
-    flash
+    flash,
+    request,
 )
+from sqlalchemy import or_
 
 from app import db
 from app.employees import employees_bp
@@ -13,13 +15,45 @@ from app.models import Employee
 
 @employees_bp.route("/")
 def list_employees():
-    employees = Employee.query.order_by(
+
+    search = request.args.get("q", "").strip()
+    page = max(request.args.get("page", 1, type=int), 1)
+
+    query = Employee.query
+
+    # Search employees
+    if search:
+        search_term = f"%{search}%"
+
+        query = query.filter(
+            or_(
+                Employee.employee_code.ilike(search_term),
+                Employee.first_name.ilike(search_term),
+                Employee.last_name.ilike(search_term),
+                db.func.concat(
+                    Employee.first_name,
+                    " ",
+                    Employee.last_name
+                ).ilike(search_term),
+                Employee.email.ilike(search_term),
+                Employee.job_title.ilike(search_term)
+            )
+        )
+
+    # Pagination: 10 employees per page
+    pagination = query.order_by(
         Employee.id.desc()
-    ).all()
+    ).paginate(
+        page=page,
+        per_page=10,
+        error_out=False
+    )
 
     return render_template(
         "employees/list.html",
-        employees=employees
+        employees=pagination.items,
+        pagination=pagination,
+        search=search
     )
 
 
